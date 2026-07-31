@@ -1,0 +1,20 @@
+[project]
+name = "h3-geometry"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Israel S Llorens",email = "sanchezis@hotmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<4"
+dependencies = [
+    "copernico @ git+https://github.com/sanchezis/copernico.git",
+    "h3 (>=4.5.0,<5.0.0)",
+    "folium (>=0.20.0,<0.21.0)",
+    "pandas (>=2.3,<3)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
