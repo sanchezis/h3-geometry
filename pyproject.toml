@@ -1,7 +1,7 @@
 [project]
-name = "h3-geometry"
+name = "h3_geometry"
 version = "0.1.0"
-description = ""
+description = "H3 operations on DataFrames (backend-agnostic)"
 authors = [
     {name = "Israel S Llorens",email = "sanchezis@hotmail.com"}
 ]
@@ -11,10 +11,25 @@ dependencies = [
     "copernico @ git+https://github.com/sanchezis/copernico.git",
     "h3 (>=4.5.0,<5.0.0)",
     "folium (>=0.20.0,<0.21.0)",
-    "pandas (>=2.3,<3)"
+    "pandas (>=2.3,<3)",
+    "geopandas (>=1.1.4,<2.0.0)"
 ]
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+pytest-cov = ">=5.0"
 
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "integration: end-to-end tests of the full pipeline",
+    "backend: tests of the backend adapter",
+]
